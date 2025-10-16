@@ -127,10 +127,7 @@ public class MachineService implements IDao<Machine> {
         try {
             session = HibernateUtil.getSessionFactory().openSession();
             tx = session.beginTransaction();
-            machines = session.getNamedQuery("findBetweenDate")
-                    .setParameter("d1", d1)
-                    .setParameter("d2", d2)
-                    .list();
+            machines = session.getNamedQuery("findBetweenDate").setParameter("d1", d1).setParameter("d2", d2).list() ;
             tx.commit();
         } catch (HibernateException e) {
             if(tx != null)
